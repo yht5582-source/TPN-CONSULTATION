@@ -27,6 +27,10 @@ PW=<playwright-core 路徑> PW_EXE=<Chromium 執行檔> node tests.cjs
 
 指引內容於 2026-11-01 對照原文（ESPEN ICU 2023、SCCM/ASPEN 2016、ASPEN 2022、ASPEN PN 2017、ASPEN 復食 2020、NICE CG32）。OliClinomel 台灣仿單與 SmofKabiven Perifer SmPC 也已對照；SMOF Central、Addaven、Lyo-Povigent、Moriamin-SN 仿單當日無法開啟，數值未重新核對。
 
+## 檢驗單位
+
+頁面右上可切換 mg/dL 與 mmol/L，預設 mg/dL，選擇只記在此瀏覽器。切換會換算 Mg、P、血糖、TG 的輸入值，並同步更新提醒、病例、考題與心智圖。Na、K 兩種模式都用 mmol/L，配方成分維持每袋 mmol。引擎內部一律以 mg/dL 判斷；數值明顯不符目前單位時會提醒。
+
 ## 院內校正
 
 在頁面左下展開「院內配方資料（可校正）」可逐欄更改每袋容量、熱量、胺基酸、葡萄糖、脂肪及 Na/K/Mg/P。變更只在目前頁面有效；重新整理會回到預置數值。正式使用前，請由營養科與藥劑科對照院內採購品項、許可證與藥袋標籤確認。若改變濃度或品項，程式內的標示每日與每小時限值也需另行校訂。

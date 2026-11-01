@@ -29,7 +29,7 @@ const near = (a, b, tol, m) => ok(Math.abs(a - b) <= tol, `${m}: got ${a}, expec
     near(r.kcal, r.exp.kcal, 0.6, r.id + ' kcal');
     near(r.prot, r.exp.prot, 0.06, r.id + ' protein');
     near(r.vol, r.exp.vol, 0.6, r.id + ' volume');
-    near(r.gir, r.exp.gir, 0.006, r.id + ' GIR');
+    ok(r.gir.toFixed(2) === r.exp.gir.toFixed(2), `${r.id} GIR shown as ${r.gir.toFixed(2)}, case says ${r.exp.gir}`);
     if (r.none) ok(r.cons.length === 0, `${r.id} no constraints, got ${r.cons}`);
     for (const m of r.must) ok(r.cons.some(x => x.includes(m)), `${r.id} constraint ${m}`);
     for (const m of r.warn) ok(r.warns.some(x => x.includes(m)), `${r.id} warning ${m}`);
@@ -87,6 +87,50 @@ const near = (a, b, tol, m) => ok(Math.abs(a - b) <= tol, `${m}: got ${a}, expec
   ok(!tg.smof300, 'SMOF TG 300 has no Oli warning');
   ok(tg.oli480, 'Oli TG 480 warns');
 
+  // Unit switch: same patient must give the same warnings in either unit.
+  const units = await page.evaluate(() => {
+    const out = {};
+    const warns = () => { const n = needs(); return buildWarnings(n, current(n)); };
+    CASES.forEach(c => {
+      setLabUnit('mg'); loadCase(c); const a = warns();
+      setLabUnit('si'); const b = warns();
+      loadCase(c); const d = warns();
+      out[c.id] = a.length === b.length && a.length === d.length && a.every(x => b.includes(x)) && a.every(x => d.includes(x));
+    });
+    setLabUnit('mg'); loadCase(CASES[5]);
+    out.mgFields = ['mg','phos','sugar','trig'].map(id => document.getElementById(id).value);
+    setLabUnit('si');
+    out.siFields = ['phos','sugar','trig'].map(id => document.getElementById(id).value);
+    out.siLabel = document.querySelector('[data-unit=trig]').textContent;
+    document.getElementById('caseList').querySelector('button:nth-child(6)').click();
+    const siCase = document.getElementById('caseBody').innerText;
+    const siQuiz = document.getElementById('quizBody').innerText;
+    const siMap = document.getElementById('mm').innerText;
+    out.siText = { caseMg: /mg\/dL/.test(siCase), quizMg: /mg\/dL/.test(siQuiz), mapMg: /mg\/dL/.test(siMap), tg: siCase.includes('5.4 mmol/L'), token: /\{\{/.test(siCase + siQuiz + siMap) };
+    setLabUnit('mg');
+    out.back = ['phos','sugar','trig'].map(id => document.getElementById(id).value);
+    const mgText = document.getElementById('caseBody').innerText + document.getElementById('quizBody').innerText + document.getElementById('mm').innerText;
+    out.mgHasLabSi = /(血糖|TG|血磷|P|Mg)[^，。、]{0,6}[\d.]+ mmol\/L/.test(mgText);
+    out.mgToken = /\{\{/.test(mgText);
+    out.tg266si = (() => { setLabUnit('si'); loadCase({ ...CASES[0], input: { ...CASES[0].input, trig: 266 }, rx: { ...CASES[0].rx, product: 'olic' } }); return warns().some(x => x.includes('3 mmol/L')); })();
+    out.wrongUnitSi = (() => { document.getElementById('sugar').value = 180; const w = warns().some(x => x.includes('可能填成 mg/dL')); document.getElementById('sugar').value = ''; return w; })();
+    setLabUnit('mg');
+    out.wrongUnitMg = (() => { document.getElementById('sugar').value = 10; const w = warns().some(x => x.includes('可能填成 mmol/L')); document.getElementById('sugar').value = ''; return w; })();
+    try { localStorage.removeItem('tpn-lab-unit'); } catch {}
+    return out;
+  });
+  for (const id of ['c1', 'c2', 'c3', 'c4', 'c5', 'c6']) ok(units[id], `${id} same warnings in both units`);
+  ok(units.mgFields.join() === ',6.2,210,480', 'case 6 mg/dL fields: ' + units.mgFields);
+  ok(units.siFields.join() === '2,11.7,5.4', 'case 6 SI fields: ' + units.siFields);
+  ok(units.siLabel === 'mmol/L', 'field label switches');
+  ok(units.back.join() === '6.2,210,480', 'switching back restores values: ' + units.back);
+  ok(!units.siText.caseMg && !units.siText.quizMg && !units.siText.mapMg, 'no mg/dL in SI teaching text: ' + JSON.stringify(units.siText));
+  ok(units.siText.tg && !units.siText.token, 'SI values rendered');
+  ok(!units.mgHasLabSi && !units.mgToken, 'no lab mmol/L in mg/dL teaching text');
+  ok(units.tg266si, 'Oli TG warning in SI mode');
+  ok(units.wrongUnitSi, 'flags mg/dL value typed in SI mode');
+  ok(units.wrongUnitMg, 'flags mmol/L value typed in mg/dL mode');
+
   // UI: tabs, quiz feedback, map layout, load-to-tool.
   await page.reload();
   await page.click('[data-tab=quiz]');
@@ -123,6 +167,10 @@ const near = (a, b, tol, m) => ok(Math.abs(a - b) <= tol, `${m}: got ${a}, expec
       const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       ok(over <= 0, `no page overflow ${t} @${w}: ${over}`);
     }
+    const sw = await page.locator('[data-u=si]').boundingBox();
+    ok(sw.x >= 0 && sw.x + sw.width <= w, `unit switch visible @${w}`);
+    const lh = await page.evaluate(() => { document.querySelector('[data-tab=tool]').click(); const s = document.querySelector('[data-unit=trig]').parentElement; return s.getClientRects().length; });
+    ok(lh === 1, `lab label stays on one line @${w}: ${lh}`);
   }
   ok(errors.length === 0, 'no page errors: ' + errors.join('; '));
   await browser.close();
