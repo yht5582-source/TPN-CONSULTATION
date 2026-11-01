@@ -72,6 +72,21 @@ const near = (a, b, tol, m) => ok(Math.abs(a - b) <= tol, `${m}: got ${a}, expec
   near(calc.q11, 1240, 0.01, 'Q11 target');
   near(calc.adj, calc.ibw + 0.4 * (110 - calc.ibw), 0.01, 'Q10 formula');
 
+  // OliClinomel label TG limit (3 mmol/L) applies only to that product.
+  const tg = await page.evaluate(() => {
+    const warned = (product, trig) => {
+      loadCase({ ...CASES[0], input: { ...CASES[0].input, trig }, rx: { ...CASES[0].rx, product } });
+      const n = needs();
+      return buildWarnings(n, current(n)).some(x => x.includes('3 mmol/L'));
+    };
+    return { oli300: warned('olic', 300), oli265: warned('olic', 265), oli266: warned('olic', 266), smof300: warned('smofc', 300), oli480: warned('olic', 480) };
+  });
+  ok(tg.oli300, 'Oli TG 300 warns');
+  ok(tg.oli266, 'Oli TG 266 warns');
+  ok(!tg.oli265, 'Oli TG 265 does not warn');
+  ok(!tg.smof300, 'SMOF TG 300 has no Oli warning');
+  ok(tg.oli480, 'Oli TG 480 warns');
+
   // UI: tabs, quiz feedback, map layout, load-to-tool.
   await page.reload();
   await page.click('[data-tab=quiz]');
