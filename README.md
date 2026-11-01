@@ -11,6 +11,22 @@
 
 預設內含 SMOFKabiven Central 1477 mL、SMOFKabiven Peripheral 1448 mL、OliClinomel N4-550E 1500 mL；Addaven、Lyo-Povigent、Moriamin-SN 作為添加／補充項目。按「載入示例」可使用沒有姓名與病歷號的假資料演練。
 
+## 教學分頁
+
+- **示範病例**（`#cases`）：6 個虛構病例，涵蓋單袋達標、周邊上限、ICU、復食、重度肥胖、透析合併高 TG。可一鍵載入決策工具。
+- **考題**（`#quiz`）：20 題單選，基礎 10、高階 10；A–D 正解各 5 題，選項順序固定。
+- **心智圖**（`#map`）：左為開立前判斷，右為處方與追蹤，分支可收合；手機改為單欄。每個節點標示國際指引、產品仿單或本頁預設值。
+
+內容在 `index.html` 的 `/*CASES-START*/`、`/*QUIZ-START*/`、`/*MAP-START*/` 區塊。修改配方或劑量時，心智圖與考題需手動同步。
+
+測試會載入每個病例，比對文字中的數字與試算引擎是否相符：
+
+```bash
+PW=<playwright-core 路徑> PW_EXE=<Chromium 執行檔> node tests.cjs
+```
+
+指引內容於 2026-11-01 對照原文（ESPEN ICU 2023、SCCM/ASPEN 2016、ASPEN 2022、ASPEN PN 2017、ASPEN 復食 2020、NICE CG32）。OliClinomel 台灣仿單與 SmofKabiven Perifer SmPC 也已對照；SMOF Central、Addaven、Lyo-Povigent、Moriamin-SN 仿單當日無法開啟，數值未重新核對。
+
 ## 院內校正
 
 在頁面左下展開「院內配方資料（可校正）」可逐欄更改每袋容量、熱量、胺基酸、葡萄糖、脂肪及 Na/K/Mg/P。變更只在目前頁面有效；重新整理會回到預置數值。正式使用前，請由營養科與藥劑科對照院內採購品項、許可證與藥袋標籤確認。若改變濃度或品項，程式內的標示每日與每小時限值也需另行校訂。
