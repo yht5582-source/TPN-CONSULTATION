@@ -170,12 +170,13 @@ function buildWarnings(n,c){const w=['連續輸注需用輸注幫浦控制每日
 function draft(n,c,w){const date=$('date').value||new Date().toLocaleDateString('en-CA');const part=c.p;return `全靜脈營養會診回覆（草稿）\n日期：${date}　病歷號：${$('mrn').value||'未填'}　姓名：${$('name').value||'未填'}　病房／床號：${$('bed').value||'未填'}\n年齡：${$('age').value||'未填'} 歲　性別：${$('sex').value?$('sex').selectedOptions[0].text:'未填'}　現重：${fmt(n.w,1)} kg　身高：${n.h?fmt(n.h,1):'未填'} cm　BMI：${n.bmi?fmt(n.bmi,1):'未計'}\n病況／適應症：${$('reason').value||'未填；請確認腸道營養可行性與預期需求期間'}\n\n一、需求估算（${n.mode} ${fmt(n.estimated,1)} kg）\n理想體重（Devine）：${n.ibw?fmt(n.ibw,1)+' kg':'未計算'}；校正體重：${n.ibw&&n.bmi>=30?fmt(n.adjusted,1)+' kg（IBW + 0.4 × [現重 − IBW]）':'不適用（BMI <30 或缺身高／性別，採現重）'}。\n總熱量約 ${fmt(n.grossK)} kcal/日（${num('kfactor')} kcal/kg），蛋白質約 ${fmt(n.grossP,1)} g/日（${num('pfactor')} g/kg），液體基準約 ${fmt(n.grossV)} mL/日。\n扣除口服／腸道 ${fmt(num('oralK'))} kcal、${fmt(num('oralP'),1)} g 蛋白與其他葡萄糖 ${fmt(num('otherK'))} kcal 後，TPN 待補：熱量約 ${fmt(n.targetK)} kcal、胺基酸約 ${fmt(n.targetP,1)} g；扣除其他輸液後可用液體約 ${fmt(n.targetV)} mL/日。\n\n二、建議處方（醫師審閱後生效）\n${part.name}：${delivery(c)}${c.mor?`另評估 Moriamin-SN 10% 200 mL × ${c.mor} 瓶／日（須由藥師確認相容性、途徑與安排）。`:''}\n合計約 ${fmt(c.vol)} mL、${fmt(c.kcal)} kcal、胺基酸 ${fmt(c.protein)} g、葡萄糖 ${fmt(c.dextrose)} g、脂肪 ${fmt(c.lipid)} g；${girText(c,n)}。熱量尚缺 ${fmt(Math.max(0,n.targetK-c.kcal))} kcal，胺基酸尚缺 ${fmt(Math.max(0,n.targetP-c.protein),1)} g。相當於待補熱量 ${n.targetK?fmt(c.kcal/n.targetK*100):'—'}%、胺基酸 ${n.targetP?fmt(c.protein/n.targetP*100):'—'}%。三合一配方內含 Na 約 ${fmt(part.na*c.bags,1)}、K ${fmt(part.k*c.bags,1)}、Mg ${fmt(part.mg*c.bags,1)}、磷 ${fmt(part.phos*c.bags,1)} mmol（添加物與其他輸液另計）。\nAddaven：${rx.addaven?'考慮 10 mL（1 amp）每日，須核對禁忌與藥師相容性':'本次未勾選；請評估微量元素補充'}。Lyo-Povigent：${rx.vitamin?'考慮 Part I + Part II 每日一劑，依仿單以中央靜脈 TPN 使用並確認相容性':'本次未勾選；請評估每日維生素補充'}。\n\n三、注意事項與追蹤\n${w.length?w.map((x,i)=>`${i+1}. ${x}`).join('\n'):'1. 依臨床狀況每日複核處方及營養達成率。'}\n${rx.notes?`補充醫囑／說明：${rx.notes}\n`:''}監測：每日出入量、體重、血糖及電解質（Na/K/Mg/P）；依病情追蹤腎肝功能、TG 與導管情況。開始與調整 TPN 時提高監測頻率。\n本試算供會診討論，需由主治醫師與藥師核對藥袋標示、添加物相容性、輸注路徑與速率後簽署。`}
 function paperRenderLines(node,text,kind){
   const lines=text.split(/\r?\n/);
+  if(kind==='tpn'&&!edited){const from=lines.findIndex(x=>x.startsWith('二、建議處方')), to=lines.findIndex(x=>x.startsWith('三、注意事項')); if(from>1&&to>from){const decision=lines.splice(from,to-from);decision[0]=decision[0].replace(/^二、/,'');lines[from]=lines[from].replace(/^三、/,'二、');lines.splice(1,0,...decision);}}
   const fragment=document.createDocumentFragment();
   const headings={
     pd:/^(?:處方|治療目標|評估與追蹤|追蹤|安全核對|處方摘要|產品盤點)[：:]$/,
     nirs:/^治療後複評[：:]$/,
     incremental:/^(?:輸入資料|判斷依據|下一步)[：:]$/,
-    tpn:/^[一二三四五六七八九十]+、/
+    tpn:/^(?:[一二三四五六七八九十]+、|建議處方（醫師審閱後生效）)/
   };
   const isKey={
     pd:/^(?:優先模式|平均腎臟清除率|實測總 weekly Kt\/V|初始處方)[：:]|^實測總 weekly Kt\/V[：:]/,
