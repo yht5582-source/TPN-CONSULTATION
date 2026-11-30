@@ -11,6 +11,95 @@
     .mm{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 112px minmax(0,1fr);gap:0 34px;align-items:center}.mm svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.mm-root{position:relative;background:var(--blue);color:#fff;border-radius:12px;padding:16px 8px;text-align:center;font-weight:700;font-size:15px;line-height:1.4}.mm-side{display:flex;flex-direction:column;gap:14px;position:relative}.mm-row{display:grid;gap:26px;align-items:center}.mm-side.r .mm-row{grid-template-columns:104px minmax(0,1fr)}.mm-side.l .mm-row{grid-template-columns:minmax(0,1fr) 104px}.mm-side.l .mm-leaves{order:-1}.mm-br{border:2px solid var(--c);background:#fff;color:var(--c);border-radius:9px;padding:9px 6px;font-weight:700;font-size:13px;line-height:1.35}.mm-br[aria-expanded=false]{background:var(--c);color:#fff}.mm-leaves{display:flex;flex-direction:column;gap:5px}.mm-row.shut .mm-leaves{display:none}.mm-leaf{background:#fff;border:1px solid #dce6ee;border-left:3px solid var(--c);border-radius:6px;padding:6px 9px;font-size:12.5px;line-height:1.5}.mm-leaf .src{margin:0 0 0 4px;font-size:10px}
     @media(max-width:1020px){.case-layout{grid-template-columns:1fr}.case-list{position:static;flex-direction:row;overflow-x:auto;padding-bottom:4px}.case-list button{flex:0 0 190px}}@media(max-width:820px){.mm{display:block}.mm svg{display:none}.mm-root{margin-bottom:12px}.mm-side{margin-bottom:14px}.mm-side.l .mm-row,.mm-side.r .mm-row{display:block}.mm-side.l .mm-leaves{order:0}.mm-br{width:100%;text-align:left;padding:10px 12px}.mm-leaves{margin:6px 0 0 12px}}@media(max-width:650px){.teach{padding:14px 16px 28px}.tabs{padding:0 8px;flex-wrap:wrap}.unit-switch{margin-left:0;padding:0 8px 8px;width:100%}.tabs button{padding:11px 12px}}@media print{.tabs,.teach{display:none!important}}
   </style>
+<style>
+/* print-hierarchy:start */
+@media print {
+  :root {
+    --paper-ink: #17232e;
+    --paper-muted: #3a4755;
+    --paper-rule: #718190;
+    --paper-accent: #1c4861;
+    --paper-warning: #742c24;
+    --paper-fill: #eff4f7;
+  }
+  :where(main, article, section, .card, .panel, .printreport) :is(h2, h3):not(:where(.mm *, .mind *, .mindmap *, .map-node *, .quiz-card *, .q-card *)),
+  :is(.section-title, .sectiontitle, .report-section-title, .paper-section-title) {
+    color: var(--paper-ink);
+    line-height: 1.3;
+    break-after: avoid;
+    page-break-after: avoid;
+    border-bottom: 1pt solid var(--paper-rule);
+    padding-block-end: 0.24em;
+  }
+  :is(h1, h4, summary, caption) {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  :is(.print-header, .print-head, .print-heading, .paper-title) {
+    color: var(--paper-ink);
+    border-top: 3pt solid var(--paper-accent);
+    border-bottom: 0.75pt solid var(--paper-rule);
+    padding-block: 0.45em;
+    margin-block-end: 0.65em;
+    break-inside: avoid;
+  }
+  :is(.print-header, .print-head, .print-heading) h1 {
+    color: var(--paper-ink);
+    line-height: 1.21;
+    margin: 0 0 0.28em;
+  }
+  :is(.print-header, .print-head, .print-heading) p { margin: 0; color: var(--paper-muted); }
+  :is(.metric, .metric-box, .kpi-card, .summary-item, .score-card, .print-box, .risk-card, .paper-key) {
+    border: 0.75pt solid var(--paper-rule);
+    border-block-start: 2pt solid var(--paper-accent);
+    background: var(--paper-fill);
+    color: var(--paper-ink);
+  }
+  :is(.metric, .metric-box, .kpi-card, .summary-item, .score-card, .print-box, .risk-card, .paper-key) :is(b, strong, .value, .score-num, .kpi-value) {
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+  }
+  :is(.verdict, .result-head, .result-header, .result-top, .mi-verdict, .paper-decision) {
+    color: var(--paper-ink);
+    border-inline-start: 3pt solid var(--paper-accent);
+    padding-inline-start: 0.65em;
+    break-after: avoid;
+  }
+  :is(.warn, .warning, .warnings, .danger, .urgent, .alarm, .alert, .alert-box, .alert-danger, .alert-warning, .paper-warning) {
+    border-inline-start: 3pt solid var(--paper-warning);
+    padding-inline-start: 0.65em;
+  }
+  :is(.warn, .warning, .warnings, .danger, .urgent, .alarm, .alert-danger, .paper-warning) :is(h2,h3,h4,strong,b) {
+    color: var(--paper-warning);
+  }
+  :is(.paper-title,.paper-section-title,.paper-decision,.paper-key,.paper-warning,.paper-meta,.paper-line) { display: block; }
+  .paper-title { font-size: 17pt; font-weight: 750; }
+  .paper-section-title { font-weight: 750; margin-block: 0.38em 0.12em; }
+  :is(.paper-key,.paper-warning,.paper-decision) { padding-block: 0.18em; margin-block: 0.2em; }
+  .paper-decision { font-weight: 750; }
+  .paper-meta { color: var(--paper-muted); }
+  :is(main, article, section, .printreport, #printArea, #printReport) :is(thead, tfoot) { break-inside: avoid; }
+  :is(main, article, section, .printreport, #printArea, #printReport) thead { display: table-header-group; }
+  :is(main, article, section, .printreport, #printArea, #printReport) :is(th,td) { vertical-align: top; }
+  :is(main, article, section, .printreport, #printArea, #printReport) thead th {
+    color: var(--paper-ink);
+    border-block-end: 1pt solid var(--paper-rule);
+    font-weight: 750;
+  }
+  :is(main, article, section, .printreport) :is(p,li,pre) { orphans: 2; widows: 2; }
+
+  :is(#printdoc) { overflow-wrap: anywhere; }
+  :is(#printdoc) :is(h1,.paper-title) {
+    color: var(--paper-ink); font-size: 17pt; font-weight: 750; line-height: 1.19;
+    border-block-end: 1pt solid var(--paper-rule); padding-block-end: 0.34em;
+    break-after: avoid;
+  }
+  :is(pre#printdoc, #printdoc pre) {
+    font-family: inherit; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%;
+  }
+}
+/* print-hierarchy:end */
+</style>
 </head>
 <body>
 <header><div><h1>全靜脈營養會診處方</h1><p>成人住院病人需求估算、院內三合一配方比對與會診回覆草稿</p></div><div class="actions"><button class="btn" id="example">載入示例</button><button class="btn" id="copy">複製回覆</button><button class="btn" id="print">列印／存 PDF</button><button class="btn primary" id="word">匯出 Word</button></div></header>
@@ -79,6 +168,49 @@ function settings(){const names={vol:'容量 mL',kcal:'熱量 kcal',protein:'胺
 function buildWarnings(n,c){const w=['連續輸注需用輸注幫浦控制每日總量；SMOF 建議 14–24 小時、OliClinomel 12–24 小時。單次使用液袋殘液丟棄，未添加時本頁以單袋不超過 24 小時提示；添加後取仿單、相容性與院內規範中較短時限。'];if(rx.vitamin)w.push('Lyo-Povigent 混合後通常應在 12 小時內用完並避光；不得預設將每日一劑加入同一袋連續輸注 24 小時。由藥師安排可在時限內輸完的相容配方與換袋，添加物按每日總劑量分配，勿每袋重複一日劑量。');if(n.bmi>=30)w.push('肥胖病人估算體重與熱量目標需個別覆核，避免過度餵食。');if(n.targetK===0)w.push('口服、腸道及其他熱量已達估算目標，請重新評估 TPN 必要性。');if(n.targetP===0)w.push('非 TPN 蛋白已達估算目標，請重新評估胺基酸補充。');if(c){w.push(...c.constraints);if(c.hrs<(c.p.id==='olic'?12:14))w.push('所選輸注時數短於此配方建議時數，需醫師與藥師個別覆核。');if(gir(c,n)+girOther(n)>5)w.push(`液袋加其他葡萄糖的 GIR 約 ${fmt(gir(c,n)+girOther(n),1)} mg/kg/min，超過 5 mg/kg/min；評估高血糖與過度餵食。`);if(c.kcal<n.targetK*.85)w.push(`目前方案尚缺約 ${fmt(n.targetK-c.kcal)} kcal/日；不可把單袋視為足量 TPN。`);if(c.protein<n.targetP*.85)w.push(`目前方案尚缺約 ${fmt(n.targetP-c.protein)} g/日胺基酸。`);if(c.kcal>n.targetK*1.15&&n.targetK>0)w.push('此方案熱量高於剩餘需求 15% 以上，須評估過度餵食。');if(c.protein>n.targetP*1.25&&n.targetP>0)w.push('此方案胺基酸高於剩餘需求 25% 以上。');if(c.p.id==='olic'&&lab('trig')>=3*88.57)w.push(`TG ${labText('trig',lab('trig'))}：OliClinomel 仿單要求輸注中 TG 低於 ${labUnit==='si'?'3 mmol/L':'266 mg/dL（仿單原文為 3 mmol/L）'}，須持續輸注至少 3 小時後才測定。若為輸注中數值，請評估減量或暫停；懷疑脂肪代謝異常時，停脂 5–6 小時後複測，回復正常才進行下一次輸注。`)}
  if(flag('refeeding')||$('state').value==='refeeding')w.push('復食高風險：先補硫胺素，監測與校正 P、K、Mg，初始熱量及增量需個別設定；不得直接給予足量方案。');if(flag('renal')||flag('dialysis'))w.push('腎功能不全／透析：依尿量、RRT 清除及 K、Mg、P 調整；三合一袋含固定電解質。');if(flag('liver'))w.push('肝膽功能異常：追蹤肝功能、TG，Addaven 微量元素可能累積，需評估個別調整。');if(flag('glucose')||lab('sugar')>180)w.push('血糖偏高：納入其他葡萄糖來源，監測血糖並由臨床團隊決定胰島素；不預設加入液袋。');if(flag('tg')||lab('trig')>=400)w.push('TG 高或脂質代謝異常：暫緩脂肪配方的自動處方，複查 TG 並由醫師評估。');if(flag('fluid'))w.push('限水狀態：合併藥物、輸血、沖管及其他輸液重新核算每日總液量。');w.push(...unitChecks());if(flag('allergy'))w.push('核對雞蛋、大豆、花生、魚等過敏史及實際脂肪乳成分。');if(num('k')>5.5||lab('phos')>5.5||lab('mg')>3)w.push('電解質偏高：固定電解質配方可能不適合，先評估血清數值與每日負荷。');if(num('k')&&num('k')<3.5||lab('phos')&&lab('phos')<2.5||lab('mg')&&lab('mg')<1.6)w.push('低 K／P／Mg：開始與增加營養前須評估補充及密集複查。');return [...new Set(w)]}
 function draft(n,c,w){const date=$('date').value||new Date().toLocaleDateString('en-CA');const part=c.p;return `全靜脈營養會診回覆（草稿）\n日期：${date}　病歷號：${$('mrn').value||'未填'}　姓名：${$('name').value||'未填'}　病房／床號：${$('bed').value||'未填'}\n年齡：${$('age').value||'未填'} 歲　性別：${$('sex').value?$('sex').selectedOptions[0].text:'未填'}　現重：${fmt(n.w,1)} kg　身高：${n.h?fmt(n.h,1):'未填'} cm　BMI：${n.bmi?fmt(n.bmi,1):'未計'}\n病況／適應症：${$('reason').value||'未填；請確認腸道營養可行性與預期需求期間'}\n\n一、需求估算（${n.mode} ${fmt(n.estimated,1)} kg）\n理想體重（Devine）：${n.ibw?fmt(n.ibw,1)+' kg':'未計算'}；校正體重：${n.ibw&&n.bmi>=30?fmt(n.adjusted,1)+' kg（IBW + 0.4 × [現重 − IBW]）':'不適用（BMI <30 或缺身高／性別，採現重）'}。\n總熱量約 ${fmt(n.grossK)} kcal/日（${num('kfactor')} kcal/kg），蛋白質約 ${fmt(n.grossP,1)} g/日（${num('pfactor')} g/kg），液體基準約 ${fmt(n.grossV)} mL/日。\n扣除口服／腸道 ${fmt(num('oralK'))} kcal、${fmt(num('oralP'),1)} g 蛋白與其他葡萄糖 ${fmt(num('otherK'))} kcal 後，TPN 待補：熱量約 ${fmt(n.targetK)} kcal、胺基酸約 ${fmt(n.targetP,1)} g；扣除其他輸液後可用液體約 ${fmt(n.targetV)} mL/日。\n\n二、建議處方（醫師審閱後生效）\n${part.name}：${delivery(c)}${c.mor?`另評估 Moriamin-SN 10% 200 mL × ${c.mor} 瓶／日（須由藥師確認相容性、途徑與安排）。`:''}\n合計約 ${fmt(c.vol)} mL、${fmt(c.kcal)} kcal、胺基酸 ${fmt(c.protein)} g、葡萄糖 ${fmt(c.dextrose)} g、脂肪 ${fmt(c.lipid)} g；${girText(c,n)}。熱量尚缺 ${fmt(Math.max(0,n.targetK-c.kcal))} kcal，胺基酸尚缺 ${fmt(Math.max(0,n.targetP-c.protein),1)} g。相當於待補熱量 ${n.targetK?fmt(c.kcal/n.targetK*100):'—'}%、胺基酸 ${n.targetP?fmt(c.protein/n.targetP*100):'—'}%。三合一配方內含 Na 約 ${fmt(part.na*c.bags,1)}、K ${fmt(part.k*c.bags,1)}、Mg ${fmt(part.mg*c.bags,1)}、磷 ${fmt(part.phos*c.bags,1)} mmol（添加物與其他輸液另計）。\nAddaven：${rx.addaven?'考慮 10 mL（1 amp）每日，須核對禁忌與藥師相容性':'本次未勾選；請評估微量元素補充'}。Lyo-Povigent：${rx.vitamin?'考慮 Part I + Part II 每日一劑，依仿單以中央靜脈 TPN 使用並確認相容性':'本次未勾選；請評估每日維生素補充'}。\n\n三、注意事項與追蹤\n${w.length?w.map((x,i)=>`${i+1}. ${x}`).join('\n'):'1. 依臨床狀況每日複核處方及營養達成率。'}\n${rx.notes?`補充醫囑／說明：${rx.notes}\n`:''}監測：每日出入量、體重、血糖及電解質（Na/K/Mg/P）；依病情追蹤腎肝功能、TG 與導管情況。開始與調整 TPN 時提高監測頻率。\n本試算供會診討論，需由主治醫師與藥師核對藥袋標示、添加物相容性、輸注路徑與速率後簽署。`}
+function paperRenderLines(node,text,kind){
+  const lines=text.split(/\r?\n/);
+  const fragment=document.createDocumentFragment();
+  const headings={
+    pd:/^(?:處方|治療目標|評估與追蹤|追蹤|安全核對|處方摘要|產品盤點)[：:]$/,
+    nirs:/^治療後複評[：:]$/,
+    incremental:/^(?:輸入資料|判斷依據|下一步)[：:]$/,
+    tpn:/^[一二三四五六七八九十]+、/
+  };
+  const isKey={
+    pd:/^(?:優先模式|平均腎臟清除率|實測總 weekly Kt\/V|初始處方)[：:]|^實測總 weekly Kt\/V[：:]/,
+    nirs:/^(?:參考目標 SpO₂|P\/F)[：:]/,
+    incremental:/^$/,
+    tpn:/^(?:合計約|總熱量約)/
+  };
+  const isDecision=/^(?:優先模式|結論|評估)[：:]/;
+  const isWarning=/^(?:【示範個案|警示|待補|未經|本工具未經|本試算供|門檻屬|尚無 PET|尚無腹膜)/;
+  const plain=[];
+  function line(text, cls){
+    const span=document.createElement('span');
+    span.className=cls||'paper-line';
+    span.textContent=text;
+    fragment.append(span);
+  }
+  const keys=[];
+  lines.forEach((content,i)=>{
+    if((kind==='pd'&&/^優先模式[：:]|^理由[：:]/.test(content))||
+       (kind==='nirs'&&/^(?:評估|參考目標 SpO₂|P\/F|待補)[：:]/.test(content))){
+      keys.push(content);
+    } else plain.push([content,i]);
+  });
+  const keyClass=x=>isDecision.test(x)?'paper-decision':isWarning.test(x)?'paper-warning':isKey[kind].test(x)?'paper-key':'paper-line';
+  for(const [content,i] of plain){
+    if(i===0&&content.trim())line(content,'paper-title');
+    else if(content==='')fragment.append(document.createTextNode('\n'));
+    else if(headings[kind].test(content.trim()))line(content,'paper-section-title');
+    else if(i<=2&&(/^(?:日期[：:]|\d{4})/.test(content)||/台北時間/.test(content)))line(content,'paper-meta');
+    else line(content,keyClass(content));
+    if(i===2)for(const k of keys)line(k,keyClass(k));
+  }
+  if(lines.length<=2)for(const k of keys)line(k,keyClass(k));
+  node.replaceChildren(fragment);
+}
 function focusKey(){const a=document.activeElement;if(!a||!$('result').contains(a))return null;if(a.id)return '#'+a.id;if(a.dataset.target)return `[data-target="${a.dataset.target}"]`;const row=a.closest('[data-pick]');return row?`[data-pick="${row.dataset.pick}"] input`:null}
 function noteDraft(){$('draftNote').hidden=!edited}
 function render(){const fk=focusKey();renderAll();noteDraft();const el=fk&&$('result').querySelector(fk);if(el)el.focus()}
@@ -93,7 +225,7 @@ function renderAll(){const n=needs();$('weightInfo').innerHTML=`<div class="metr
 function regenerate(){const n=needs();if(!n.valid)return;const c=current(n);$('draft').value=draft(n,c,buildWarnings(n,c));edited=false;noteDraft()}
 document.querySelectorAll('.left input,.left select,.left textarea').forEach(el=>{if(['mrn','name','bed','reason'].includes(el.id))return;el.addEventListener('change',()=>{if(el.id==='state'){const s={stable:[25,1.2,30],critical:[20,1.3,25],recovery:[28,1.5,30],refeeding:[10,1.2,25]}[el.value];['kfactor','pfactor','vfactor'].forEach((id,i)=>$(id).value=s[i])}render()});if(el.type==='number')el.addEventListener('input',render)});['mrn','name','bed','reason'].forEach(id=>$(id).addEventListener('input',()=>{if(!edited)regenerate()}));$('draft').addEventListener('input',()=>{edited=true;noteDraft()});$('regen').onclick=()=>{if(edited&&!confirm('重新產生會覆蓋草稿中的手動修改，確定嗎？'))return;regenerate()};
 $('example').onclick=()=>{if(edited&&!confirm('載入示例會清除目前輸入與草稿中的手動修改，確定嗎？'))return;document.querySelectorAll('.left input:not([type=checkbox]):not(#date):not(#settings input),.left textarea').forEach(el=>el.value=el.defaultValue);document.querySelectorAll('#flags input').forEach(el=>el.checked=false);Object.entries({age:68,sex:'m',weight:65,height:170,reason:'示例：術後暫無法經腸道攝取，待評估腸道恢復與預期療程。',route:'central',state:'stable'}).forEach(([k,v])=>$(k).value=v);auto=true;rx={mode:'whole',volume:1477,bags:1,mor:0,hours:24,addaven:true,vitamin:true,notes:''};edited=false;render();regenerate()};
-$('resetProducts').onclick=()=>{products=structuredClone(BASE);settings();render()};$('print').onclick=()=>window.print();addEventListener('beforeprint',()=>$('printdoc').textContent=$('draft').value);$('copy').onclick=async()=>{if(!$('draft').value)return;try{await navigator.clipboard.writeText($('draft').value);$('copy').textContent='已複製';setTimeout(()=>$('copy').textContent='複製回覆',1800)}catch{alert('瀏覽器未允許複製，請選取會診文字手動複製。')}};
+$('resetProducts').onclick=()=>{products=structuredClone(BASE);settings();render()};$('print').onclick=()=>window.print();addEventListener('beforeprint',()=>paperRenderLines($('printdoc'),$('draft').value,'tpn'));$('copy').onclick=async()=>{if(!$('draft').value)return;try{await navigator.clipboard.writeText($('draft').value);$('copy').textContent='已複製';setTimeout(()=>$('copy').textContent='複製回覆',1800)}catch{alert('瀏覽器未允許複製，請選取會診文字手動複製。')}};
 $('word').onclick=()=>{if(!$('draft').value)return;const html=`<!doctype html><html><head><meta charset="utf-8"><style>body{font-family:'Microsoft JhengHei',sans-serif;font-size:11pt;line-height:1.55}h1{font-size:16pt;color:#173d62}pre{font-family:inherit;white-space:pre-wrap}</style></head><body><h1>全靜脈營養會診回覆</h1><pre>${esc($('draft').value)}</pre></body></html>`;const blob=new Blob(['\ufeff',html],{type:'application/msword;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`TPN會診_${$('date').value||new Date().toLocaleDateString('en-CA')}.doc`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 $('date').value=new Date().toLocaleDateString('en-CA');settings();render();
 </script>
